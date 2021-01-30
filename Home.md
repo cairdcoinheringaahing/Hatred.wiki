@@ -18,7 +18,7 @@ Each triple of links are processed according to the patterns below. `x` is the v
 
 Numbers are nilads, capitals are monads, lowercase are dyads. `+` is the literal `+` dyad The first column is the pattern in a Hatred program, the second is its Jelly equivalent and the third column is the resulting evaluation
 
-    1 2 3 -> + 1+2+3¤ -> x = 1 + 2 + 3
+    1 2 3 -> + 1+2+3¤ -> x = 1 + 2 + 3 + x
     1 2 A -> A + 1+2¤ -> x = 1 + 2 + A(x)
     1 2 a -> 2 a + 1  -> x = 1 + a(2, x)
     1 A 2 -> + 1+2¤A¤ -> x = x + A(1 + 2)
