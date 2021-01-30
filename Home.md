@@ -48,6 +48,20 @@ Numbers are nilads, capitals are monads, lowercase are dyads. `+` is the literal
     a b A -> A a b`   -> x = a(A(x), b(x, x))
     a b c -> a b c`$  -> x = a(x, b(x, c(x, x)))
 
+    1 2 -> + 1+2¤ -> x = x + 1 + 2
+    1 A -> + 1A¤  -> x = x + A(1)
+    1 a -> a 1    -> x = a(x, 1)
+    A 1 -> + 1 A  -> x = A(x + 1)
+    A B -> A B    -> x = B(A(x))
+    A a -> a A    -> x = a(x, A(x))
+    a 1 -> a 1    -> x = a(x, 1)
+    a A -> A a    -> x = a(A(x), x)
+    a b -> a b`   -> x = a(x, b(x, x))
+
+    1 -> +1 -> x = x + 1
+    A -> A  -> x = A(x)
+    a -> a` -> x = a(x, x)
+
 ### Dyadic chains
 
 Each double or triple of links are processed according to the patterns below. `l` is the left value passed through each triple, which starts as the left argument provided to the chain. `r` is the right value passed through each triple, which starts as the right argument provided to the chain. Once all links are processed, `l` is outputted.
@@ -69,6 +83,15 @@ Numbers are nilads, capitals are monads, lowercase are dyads.
     a A b -> l = a(l, A(r)); r = b(l, r)
     a b A -> l = b(a(l, r), A(r)); r = l
     a b c -> l = a(b(l, r), c(l, r)); r = c(b(l, r), a(l, r))
+
+    A B -> l = A(l); r = B(r)
+    A a -> l = A(l); r = a(l, r)
+    a A -> l = a(l, r); r = A(r)
+    a b -> l = a(l, r); r = b(l, r)
+
+    1 -> l = 1; r = r
+    A -> l = A(l); r = r
+    a -> l = a(l, r); r = r
 
 ---
 
