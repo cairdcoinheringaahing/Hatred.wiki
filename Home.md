@@ -132,3 +132,9 @@ Numbers are nilads, capitals are monads, lowercase are dyads.
 | `?` | Ternary if | `<if-clause><else-clause><condition>?`
 | `¿` | While loop, returning steps | `<body><condition>¿` |
 | `¡` | Repeat `n` times, returning steps | `<loop><n>¡` |
+
+## Syntax
+
+| Symbol | Description |
+|:------:|:-----------:|
+| `"` | Breaks the current parse chunk and swaps the left and right values
